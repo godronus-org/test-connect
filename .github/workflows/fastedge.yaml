@@ -1,0 +1,22 @@
+# FastEdge: builds this repository's .wasm and attaches it to each GitHub Release,
+# so the Gcore portal can deploy it. Holds no Gcore credentials.
+name: FastEdge
+
+on:
+  # "Create release" in GitHub: the .wasm is attached to that Release.
+  release:
+    types: [published]
+  # Uncomment push: and the line(s) you want.
+  # push:
+  #   tags: ["v*"]        # pushing a v* tag creates the Release.
+  #   branches: [main]    # every merge to main becomes a pre-release "main-<sha7>".
+
+permissions:
+  contents: write
+
+jobs:
+  fastedge:
+    uses: gcore-github-actions/fastedge/.github/workflows/fastedge-release.yaml@v1
+    # with:
+    #   build-command: npm ci && npm run build:wasm
+    #   output: dist/app.wasm
